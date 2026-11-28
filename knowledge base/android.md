@@ -3,7 +3,7 @@
 1. [TL;DR](#tldr)
 1. [Applications of interest](#applications-of-interest)
 1. [On-device notifications vs push notifications](#on-device-notifications-vs-push-notifications)
-1. [Google device certification](#google-device-certification)
+1. [Hardware attestation](#hardware-attestation)
 1. [Common operations](#common-operations)
    1. [Enable _Developer options_](#enable-developer-options)
    1. [Install a certificate](#install-a-certificate)
@@ -300,32 +300,65 @@ Without Google's services, one needs (`or`):
 
 </details>
 
-## Google device certification
+## Hardware attestation
 
-Google only certifies devices which vendors both accepted its licensing and forced Google's apps bundle on them
-**with** special system-level privileges.
+See also [Verify hardware-backed key pairs with key attestation] and
+[GrapheneOS' attestation compatibility guide][grapheneos / attestation compatibility guide].
 
-Devices using a system that does **not** adhere to the conditions above (e.g., [GrapheneOS]) show up as
-**not certified** in Google Play Services (and Protect specifically).\
-Application that do **strictly** require licensing or attestation via Play Integrity might (and some _will_) fail to
-run.\
-Those are usually banking, government, and corporate application.
+Hardware attestation APIs are designed to guarantee the **authenticity** and/or **integrity** of the full chain of
+hardware, firmware, OS, and final app.\
+They allow an app's service to make sure the app itself is genuine and unmodified, and that it is running on top of a
+verified OS, firmware and hardware. This ensures users could **not** have potentially™ tempered the OS or installed
+tools with high enough permissions to intercept data or spoof an app's environment.
 
-See also [GrapheneOS' attestation compatibility guide][grapheneos / attestation compatibility guide].
+The hardware keystore contains known trusted keys. Google publishes a Certificate Revocation Status List as a JSON file
+that contains the serial numbers of compromised attestation keys. The verifier should™ check that list.\
+The only practical ways to bypass hardware attestation are by:
+
+- Exploiting the hardware keystore and obtaining the attestation signing keys.
+- Intercepting the attestation request on a rooted device and "relaying" it to a separate, genuine, non-rooted device.\
+  This prompts the genuine device to generate a valid hardware attestation, which can then be sent back to the app on
+  the rooted device.
+
+[AOSP] provides an hardware attestation API that has the ability to whitelist the keys of alternate OSes.\
+See [Verify hardware-backed key pairs with key attestation].
+
+Google's services offer their own hardware attestation API (_Integrity API_), different from AOSP's.\
+The Integrity API's _Strong_ tier is based on AOSP's hardware attestation.\
+This API considers a device "secure" when:
+
+- The bootloader is **locked**.
+- The system partition has **not** been modified.
+- The software is signed by an OEM that **Google** trusts (the _vendor_).
+
+  Google only certifies devices which vendors both accepted its licensing and forced Google's apps bundle on them
+  **with** special system-level privileges.
+
+Many applications that _claim_ to need compatibility or security will use **Google's** Play Integrity API to check for
+hardware attestation.\
+This means Google has control over what apps are allowed on what systems. Using AOSP's API would avoid an unnecessary
+dependency on Google Play services and Google's Play Integrity servers.
+
+Devices using a system that does **not** adhere to the conditions above (e.g., any ROM not sanctioned by Google) show
+up as **not certified** in Google Play Services (and Play Protect specifically).\
+Those are usually banking, government, and corporate application, and _will_ straight up refuse to run.
+
+AOSP's hardware attestation API seems to provide a much stronger form of attestation than the Play Integrity API, which
+are made to support older devices or broken implementations.
 
 <details>
-  <summary>Known apps requiring Google certification</summary>
+  <summary>Known apps requiring Google's integrity attestation</summary>
 
 Also see [Apps banning GrapheneOS].
 
 - [Authy]
-- [Mollie]
 - [Dott]
-- [SwissID]
-- [Volkswagen's WeConnect]
 - [Egg, Inc.]
 - [IO] from PagoPA S.p.A.
+- [Mollie]
 - [PosteID] from Poste Italiane S.p.A.
+- [SwissID]
+- [Volkswagen's WeConnect]
 
 </details>
 
@@ -531,8 +564,7 @@ Most of GrapheneOS' default apps are available in Google's Play Store (and hence
 > proprietary Play Integrity infrastructure.\
 > Devices using GrapheneOS show up as an **uncertified** in Google Play Protect.
 >
-> Refer to [Google device certification] and
-> [GrapheneOS' attestation compatibility guide][grapheneos / attestation compatibility guide].
+> Refer to [Hardware attestation].
 
 The system [_allows_ running Google Play services in a sandbox][grapheneos / sandboxed google Play] to provide for
 applications that require them to work.\
@@ -576,9 +608,9 @@ Refer to [On-device notifications vs push notifications] for information.
 <!-- In-article sections -->
 [AOSP]: #android-open-source-project-aosp
 [Enable Developer options]: #enable-developer-options
-[Google device certification]: #google-device-certification
 [Google Pixel]: #google-pixel
 [GrapheneOS]: #grapheneos
+[Hardware attestation]: #hardware-attestation
 [Multiple users]: #multiple-users
 [On-device notifications vs push notifications]: #on-device-notifications-vs-push-notifications
 [Toggle OEM unlocking]: #toggle-oem-unlocking
@@ -590,6 +622,7 @@ Refer to [On-device notifications vs push notifications] for information.
 [Archive unused apps on Android]: https://support.google.com/android/answer/15523443
 [Hide sensitive apps with private space]: https://support.google.com/android/answer/15341885?hl=en
 [Support multiple users]: https://source.android.com/docs/devices/admin/multi-user
+[Verify hardware-backed key pairs with key attestation]: https://developer.android.com/privacy-and-security/security-key-attestation
 
 <!-- Others -->
 [/e/OS / Devices]: https://doc.e.foundation/devices/
