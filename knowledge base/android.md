@@ -3,6 +3,7 @@
 1. [TL;DR](#tldr)
 1. [Applications of interest](#applications-of-interest)
 1. [On-device notifications vs push notifications](#on-device-notifications-vs-push-notifications)
+1. [Google device certification](#google-device-certification)
 1. [Common operations](#common-operations)
    1. [Enable _Developer options_](#enable-developer-options)
    1. [Install a certificate](#install-a-certificate)
@@ -18,13 +19,19 @@
    1. [Android Open Source Project (AOSP)](#android-open-source-project-aosp)
    1. [GrapheneOS](#grapheneos)
 1. [Troubleshooting](#troubleshooting)
-   1. [An app cannot _register_ for notifications, even though it does have notification permissions](#an-app-cannot-register-for-notifications-even-though-it-does-have-notification-permissions)
+    1. [An app cannot _register_ for notifications, even though it does have notification permissions](#an-app-cannot-register-for-notifications-even-though-it-does-have-notification-permissions)
 1. [Further readings](#further-readings)
     1. [Sources](#sources)
 
 ## TL;DR
 
 Prefer [OpenMTP] or [MacDroid] to Android File Transfer for transferring files to macOS.
+
+_Archiving_ an app removes its software, permissions, and temporary files. The app is stopped, together with its
+notifications. The system retains the app's icon and data. The app **must** still be available from where it was
+installed to be able to restore it.\
+_Disabling_ an app turns it off **without** removing its files. It cannot run, nor appear normally in the app drawer
+until one enables it again. It will typically **not** receive updates while in the disabled state.
 
 <details>
   <summary>Image flashing</summary>
@@ -164,7 +171,7 @@ adb shell pm list packages | grep 'google'
 
 # Backup packages.
 adb shell pm path 'com.example.package'
-adb pull '/data/app/.../base.apk' './backups/'
+adb pull '/data/app/…/base.apk' './backups/'
 
 # Install packages.
 adb install -r -d './backups/base.apk'  # restore from a backup
@@ -237,6 +244,7 @@ fastboot reboot
 | [Phyphox]              | Use the device to take data for physics experiments                 |                not used                |         no         |
 | [PingTools]            | Network utilities                                                   |                 FIXME                  |       FIXME        |
 | [Rethink]              | DNS and firewall                                                    |                not used                |         no         |
+| [Seedvault]            | System-level backup                                                 |                not used                |         no         |
 | [SMS Backup & Restore] | Backup and restore SMSes                                            | if setting up Drive as backup location | **YES**, removable |
 | [Sunup]                | Push notification distributor app for apps supporting [UnifiedPush] |                not used                |         no         |
 | [Thunderbird]          | Email client (based on top off [K-9 Mail])                          |                 FIXME                  |         no         |
@@ -292,6 +300,35 @@ Without Google's services, one needs (`or`):
 
 </details>
 
+## Google device certification
+
+Google only certifies devices which vendors both accepted its licensing and forced Google's apps bundle on them
+**with** special system-level privileges.
+
+Devices using a system that does **not** adhere to the conditions above (e.g., [GrapheneOS]) show up as
+**not certified** in Google Play Services (and Protect specifically).\
+Application that do **strictly** require licensing or attestation via Play Integrity might (and some _will_) fail to
+run.\
+Those are usually banking, government, and corporate application.
+
+See also [GrapheneOS' attestation compatibility guide][grapheneos / attestation compatibility guide].
+
+<details>
+  <summary>Known apps requiring Google certification</summary>
+
+Also see [Apps banning GrapheneOS].
+
+- [Authy]
+- [Mollie]
+- [Dott]
+- [SwissID]
+- [Volkswagen's WeConnect]
+- [Egg, Inc.]
+- [IO] from PagoPA S.p.A.
+- [PosteID] from Poste Italiane S.p.A.
+
+</details>
+
 ## Common operations
 
 ### Enable _Developer options_
@@ -336,18 +373,26 @@ A.K.A. _user profiles_.
 
 Refer to [Support multiple users].
 
-Activating a device creates its _primary user_ a.k.a. its first _system user_ (named _Owner_ by default), and starts
-settings things up in it.\
-This user has special privileges, and settings that only it can set. It can **only** be removed via factory reset.
+Android **does** support multiple users on a single Android device.\
+The **first** user one configures (while activating the device after factory resets) is considered the owner of that
+device, and is also known as the _primary_ or _system user_. Additional users that the owner creates later are called
+_secondary users_.
 
-Android does support multiple users on a single Android device.\
-The system keeps users and their own data (contacts, media store, home directory, etc) **isolated** from each other.
-Each user has their **own** instances of apps, app data, profile data and encryption keys. Apps in a user profile
-**cannot** see data in other profiles, and can only communicate with other apps within that same user profile (provided
-the other apps **mutually** consented). There is currently **no** way to directly share data between profiles.\
-Creating a new user starts configuring the device for that user.
+The system keeps users and their own data (contacts, media store, home directory, etc) **isolated** from each other.\
+Each user has its **own** isolated space, where it can have its own instances of applications, app data, profile data,
+and encryption keys. Apps in one user profile **cannot** see data in other user profiles, and can only communicate with
+other apps within their same user profile (the other apps should **mutually** consent).\
+There is currently **no** way to directly share data between user profiles.
 
-The system only shows the **currently active** user's notifications.
+The system only shows notifications for the user that is **currently** active.
+
+The primary user calls itself _Owner_ by default.\
+This user has special privileges over the device that secondary users lack. It is also the only one that can change
+some device-wide settings.\
+It can **only** be removed by executing a factory reset.
+
+Creating a new user starts configuring the device for that user.\
+Users can change their own display name after the first login.
 
 _Secondary users_ are all those users that are added to a device other than the system user.\
 These users can be removed by the system user or by themselves, and **cannot** impact other users set up on the same
@@ -481,16 +526,15 @@ notifications to the currently active profile, reuse apps already installed in t
 Most of GrapheneOS' default apps are available in Google's Play Store (and hence in those app stores that mirror it).
 
 > [!important] No attestation nor certification from Google
-> Google only certifies devices which vendors accepted its licensing and forced Google's apps bundle on them **with**
-> special system-level privileges.\
-> GrapheneOS does **not** agree to that, and hence it is **not** certified by Google, it is **not** licensed for Google
-> Mobile Services (GMS), and does **not** use Google's proprietary Play Integrity infrastructure.\
-> As such, devices using this distribution show up as an **uncertified** in Google Play Protect. Those banking,
-> government, and corporate application that do strictly require licensing or attestation via Play Integrity might (and
-> some _will_) fail to run.\
-> Refer to [Attestation compatibility guide][GrapheneOS / Attestation compatibility guide].
+> GrapheneOS does **not** agree to Google's licensing nor forces Google's apps bundle into the system, and hence it is
+> **not** certified by Google, it is **not** licensed for Google Mobile Services (GMS), and does **not** use Google's
+> proprietary Play Integrity infrastructure.\
+> Devices using GrapheneOS show up as an **uncertified** in Google Play Protect.
+>
+> Refer to [Google device certification] and
+> [GrapheneOS' attestation compatibility guide][grapheneos / attestation compatibility guide].
 
-The system [_allows_ running Google Play services in a sandbox][GrapheneOS / Sandboxed Google Play] to provide for
+The system [_allows_ running Google Play services in a sandbox][grapheneos / sandboxed google Play] to provide for
 applications that require them to work.\
 The sandbox does **not** grant Google's services the special system-level privileges they are usually given in certified
 distributions.
@@ -522,6 +566,7 @@ Refer to [On-device notifications vs push notifications] for information.
 - [System Purifier]
 - [Hide sensitive apps with private space]
 - [ADB man page]
+- [Archive unused apps on Android]
 
 <!--
   Reference
@@ -531,6 +576,7 @@ Refer to [On-device notifications vs push notifications] for information.
 <!-- In-article sections -->
 [AOSP]: #android-open-source-project-aosp
 [Enable Developer options]: #enable-developer-options
+[Google device certification]: #google-device-certification
 [Google Pixel]: #google-pixel
 [GrapheneOS]: #grapheneos
 [Multiple users]: #multiple-users
@@ -539,10 +585,11 @@ Refer to [On-device notifications vs push notifications] for information.
 [Toggle USB debugging]: #toggle-usb-debugging
 
 <!-- Upstream -->
+[ADB man page]: https://android.googlesource.com/platform/packages/modules/adb/+/refs/heads/main/docs/user/adb.1.md
 [ADB]: https://developer.android.com/studio/command-line/adb
+[Archive unused apps on Android]: https://support.google.com/android/answer/15523443
 [Hide sensitive apps with private space]: https://support.google.com/android/answer/15341885?hl=en
 [Support multiple users]: https://source.android.com/docs/devices/admin/multi-user
-[ADB man page]: https://android.googlesource.com/platform/packages/modules/adb/+/refs/heads/main/docs/user/adb.1.md
 
 <!-- Others -->
 [/e/OS / Devices]: https://doc.e.foundation/devices/
@@ -555,14 +602,18 @@ Refer to [On-device notifications vs push notifications] for information.
 [Android Flash Tool]: https://flash.android.com
 [Android Open Source Project]: https://source.android.com/
 [Android's Linux Terminal app is now widely available on Pixels, and here's how to get it]: https://www.androidauthority.com/android-linux-terminal-app-available-3532999/
+[Apps banning GrapheneOS]: https://grapheneos.org/articles/attestation-compatibility-guide#apps-banning-grapheneos
 [Aurora Compass]: https://play.google.com/store/apps/details?id=com.auroracompass
 [Aurora Reach]: https://play.google.com/store/apps/details?id=com.aurorareach.app
 [Aurora Store]: https://auroraoss.com/aurora-store
+[Authy]: https://play.google.com/store/apps/details?id=com.authy.authy
 [Binary Eye]: https://github.com/markusfisch/BinaryEye
 [Blinkist]: https://play.google.com/store/apps/details?id=com.blinkslabs.blinkist.android
 [CairnGPS]: https://f-droid.org/en/packages/app.matthieu.cairngps/
 [DAVx5]: https://www.davx5.com/
 [Decisions]: https://github.com/markusfisch/Libra
+[Dott]: https://play.google.com/store/apps/details?id=com.ridedott.rider
+[Egg, Inc.]: https://play.google.com/store/apps/details?id=com.auxbrain.egginc
 [Employ work profiles]: https://source.android.com/docs/devices/admin/managed-profiles
 [F-Droid]: https://f-droid.org
 [Factory Images for Nexus and Pixel Devices]: https://developers.google.com/android/images
@@ -581,9 +632,11 @@ Refer to [On-device notifications vs push notifications] for information.
 [How to Use ADB and Fastboot on Android]: https://www.makeuseof.com/tag/use-adb-fastboot-android/
 [Immich]: https://immich.app
 [Insular]: https://f-droid.org/en/packages/com.oasisfeng.island.fdroid/
+[IO]: https://play.google.com/store/apps/details?id=it.pagopa.io.app
 [K-9 Mail]: https://play.google.com/store/apps/details/K-9+Mail?id=com.fsck.k9
 [Logseq]: https://logseq.com
 [MacDroid]: https://www.macdroid.app/
+[Mollie]: https://play.google.com/store/apps/details?id=com.mollie.android
 [Molly]: https://molly.im/
 [Musora]: https://play.google.com/store/apps/details?id=com.drumeo
 [N26]: https://play.google.com/store/apps/details?id=de.number26.android
@@ -597,20 +650,24 @@ Refer to [On-device notifications vs push notifications] for information.
 [PingTools]: https://www.pingtools.org
 [Pixel Drop: Here's everything new added to Google Pixel devices]: https://www.androidauthority.com/google-pixel-feature-drop-3360934/
 [Pixel phones now support bypass charging when set to the 80% charging limit]: https://www.androidauthority.com/pixel-bypass-charging-3507373/
+[PosteID]: https://play.google.com/store/apps/details?id=posteitaliane.posteapp.appposteid
 [ProtonMail]: https://play.google.com/store/apps/details?id=ch.protonmail.android
 [Rethink]: https://rethinkdns.com/app
+[Seedvault]: https://github.com/seedvault-app/seedvault
 [Shelter]: https://f-droid.org/en/packages/net.typeblog.shelter/
 [Signal]: https://signal.org/
 [SMS Backup & Restore]: https://play.google.com/store/apps/details?id=com.riteshsahu.SMSBackupRestore
 [Sunup]: https://codeberg.org/Sunup/android
+[SwissID]: https://play.google.com/store/apps/details?id=com.swisssign.swissid.mobile
 [System Purifier]: https://github.com/orailnoor/sys-purifier
 [Test DPC]: https://play.google.com/store/apps/details?id=com.afwsamples.testdpc
 [Thunderbird]: https://play.google.com/store/apps/details?id=net.thunderbird.android
 [Tuta Mail]: https://play.google.com/store/apps/details?id=de.tutao.tutanota
-[Uber Eats]: https://play.google.com/store/apps/details?id=com.ubercab.eats&hl=en
+[Uber Eats]: https://play.google.com/store/apps/details?id=com.ubercab.eats
 [Uber]: https://play.google.com/store/apps/details?id=com.ubercab
 [UnifiedPush]: https://unifiedpush.org/
 [Using ADB and fastboot]: https://wiki.lineageos.org/adb_fastboot_guide
 [Uw Zorg Online]: https://play.google.com/store/apps/details?id=nl.mediapp.pharmeon
+[Volkswagen's WeConnect]: https://play.google.com/store/apps/details?id=com.volkswagen.weconnect
 [whatsapp-unifiedpush]: https://github.com/sheepymeh/whatsapp-unifiedpush
 [WhatsApp]: https://play.google.com/store/apps/details?id=com.whatsapp
