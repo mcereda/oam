@@ -86,6 +86,8 @@
 | IdP     | Identity Provider                                      |                                                                                                     |
 | IDP     | Internal Developer Platform                            |                                                                                                     |
 | IIRC    | If I Remember/Recall Correctly                         |                                                                                                     |
+| IMEI    | International Mobile Equipment Identity                | Unique numeric identifier for mobile devices                                                        |
+| IMSI    | International Mobile Subscriber Identity               | Unique numeric identifier for cellular network subscribers                                          |
 | IoT     | Internet of Things                                     | Also see LoRa                                                                                       |
 | IP      | Internet Protocol                                      |                                                                                                     |
 | IPvX    | Internet Protocol version X                            |                                                                                                     |
