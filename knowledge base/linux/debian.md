@@ -1,7 +1,7 @@
 # Debian GNU/Linux
 
 1. [TL;DR](#tldr)
-1. [Install packages](#install-packages)
+1. [Packages of interest](#packages-of-interest)
 1. [Further readings](#further-readings)
    1. [Sources](#sources)
 
@@ -12,14 +12,16 @@ repositories.\
 This branch should **not** be combined with other releases _carelessly_. Mitigate issues by pinning the stable release
 to the current stable version (e.g. `trixie`) to give priority to its packages.
 
-Refer to [Advice For New Users On Not Breaking Their Debian System] for best practices.
+Mixing Debian's releases' repositories (e.g., `trixie` + `testing`) creates what is known as _FrankenDebian_.
 
 <details style='padding: 0 0 1rem 0'>
   <summary>Best practices</summary>
 
+Refer to
+[Advice For New Users On Not Breaking Their Debian System][debian wiki / advice for new users on not breaking their debian system].
+
 Prefer packages available in the repositories over using installation scripts.\
-Prefer sticking with the release branch that most adapts to one's needs over mixing repositories (which would create
-what is known as a _FrankenDebian_).\
+Prefer sticking with the release branch that most adapts to one's needs over mixing repositories.\
 Prefer backports for the current release over mixing repositories for _future_ releases.\
 Prefer `checkinstall` over `make install`.
 
@@ -50,7 +52,7 @@ sudo apt install 'checkinstall'
 
 </details>
 
-## Install packages
+## Packages of interest
 
 <details>
   <summary>KDE</summary>
@@ -66,7 +68,8 @@ apt install … 'plasma-desktop' 'plasma-nm' 'dolphin-plugins' 'konsole' 'sddm-t
 <details>
   <summary>VirtualBox</summary>
 
-Refer to [VirtualBox] for the recommended path using Fast Track, or [Download VirtualBox for Linux Hosts].
+Refer to the [Debian Wiki][debian wiki / virtualbox] for the recommended path using Fast Track, or VirtualBox's
+[Download VirtualBox for Linux Hosts].
 
 1. \[if on `stable`] Enable [Fast Track]:
 
@@ -86,7 +89,44 @@ Refer to [VirtualBox] for the recommended path using Fast Track, or [Download Vi
 1. Install VirtualBox:
 
    ```sh
-   apt install 'virtualbox' 'virtualbox-ext-pack'
+   apt install 'virtualbox' 'virtualbox-ext-pack' 'virtualbox-guest-additions-iso'
+   ```
+
+</details>
+
+<details>
+  <summary>ZFS</summary>
+
+Refer to [ZFS] and the [Debian Wiki][debian wiki / zfs].
+
+> [!important]
+> Prefer using `stable`'s _mainline_ kernel and tools.
+>
+> Debian backports' kernels are released quickly enough to leave the userland incomplete at times.\
+> This happens often with ZFS, which results in broken package issues.
+
+1. Export the required variables:
+
+   ```sh
+   CODENAME="$(lsb_release -cs)"  # or 'stable'
+   ARCH="$(uname --kernel-release | sed -E 's|.*-(.*)$|\1|')"  # or 'amd64', 'arm64', …
+   ```
+
+1. Install the kernel module and tools:
+
+   ```sh
+   # Use mainline's kernel and tools
+   cat <<EOF | tee -a '/etc/apt/sources.list.d/zfs.list'
+   deb http://deb.debian.org/debian ${CODENAME} main contrib non-free
+   EOF
+   cat <<EOF | tee -a '/etc/apt/preferences.d/99zfs'
+   Package: linux-image-* linux-headers-* libnvpair*linux libuutil*linux libzpool*linux libzfs*linux zfsutils-linux zfs-dkms
+   Pin: release a=${CODENAME}
+   Pin-Priority: 995
+   EOF
+   apt update
+   apt install -t "${CODENAME}" "linux-image-${ARCH}" "linux-headers-${ARCH}" 'zfsutils-linux' 'zfs-dkms'
+   shutdown -r now
    ```
 
 </details>
@@ -99,7 +139,7 @@ Refer to [VirtualBox] for the recommended path using Fast Track, or [Download Vi
 
 ### Sources
 
-- [Advice for new users on not breaking their Debian system]
+- [Advice for new users on not breaking their Debian system][debian wiki / advice for new users on not breaking their debian system]
 
 <!--
   Reference
@@ -110,11 +150,13 @@ Refer to [VirtualBox] for the recommended path using Fast Track, or [Download Vi
 [Armbian]: armbian.md
 [APT]: ../apt.md
 [DPKG]: ../dpkg.md
+[ZFS]: ../zfs.md
 
 <!-- Upstream -->
-[Advice For New Users On Not Breaking Their Debian System]: https://wiki.debian.org/DontBreakDebian
+[Debian Wiki / Advice For New Users On Not Breaking Their Debian System]: https://wiki.debian.org/DontBreakDebian
+[Debian Wiki / VirtualBox]: https://wiki.debian.org/VirtualBox
+[Debian Wiki / ZFS]: https://wiki.debian.org/ZFS
 [Fast Track]: https://fasttrack.debian.net/
-[VirtualBox]: https://wiki.debian.org/VirtualBox
 
 <!-- Others -->
 [Download VirtualBox for Linux Hosts]: https://www.virtualbox.org/wiki/Linux_Downloads
