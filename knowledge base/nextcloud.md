@@ -16,10 +16,18 @@ Initially forked from [ownCloud].
 
 Redis (or Valkey) is recommended to prevent file locking problems.
 
-Prefer authenticating with an application password when using a third-party WebDAV client. This includes any operating
-system's built-in client.\
-It should avoid the performance penalty that derives from using a regular password, since that requires the server to
-verify it for each every request.
+When connecting third-party (including OSes' built-in ones) WebDAV clients:
+
+- Use these URL formats:
+
+  ```text
+  https://nextcloud.example.com/remote.php/dav/files/{{USERNAME}}/
+  https://example.com/nextcloud/remote.php/dav/files/{{USERNAME}}/
+  ```
+
+- Prefer authenticating with an application password.\
+  Using regular passwords requires the server to verify it for each and every request. Application passwords should™
+  prevent the performance penalty that derives from that.
 
 <details>
   <summary>Setup</summary>
