@@ -36,10 +36,11 @@ fwupdmgr refresh --force
 
 # Display available updates, if present.
 fwupdmgr get-updates
+fwupdmgr get-upgrades
 
 # Download and apply available updates.
 fwupdmgr update
-fwupdmgr update -v 'f95c9218acd12697af946874bfe4239587209232'
+fwupdmgr upgrade 'f95c9218acd12697af946874bfe4239587209232' -v
 
 # Report the status of an update.
 fwupdmgr report-history
