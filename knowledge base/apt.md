@@ -14,7 +14,7 @@
 
 ## TL;DR
 
-Non-interactive mode: `DEBIAN_FRONTEND='noninteractive' apt`.
+Non-interactive mode: `DEBIAN_FRONTEND='noninteractive' apt …`.
 
 ```sh
 # Check for broken dependencies.
@@ -37,9 +37,21 @@ apt show 'vlc'
 # List a package's dependencies.
 apt depends 'ufw'
 
+# Show packages' information.
+apt-cache show 'plasma-desktop'
+
+# Show packages' version information.
+apt-cache policy 'plasma-nm'
+
+# Show packages' dependencies.
+apt-cache depends 'dolphin'
+
 # Install packages.
 sudo apt install 'nano' 'python3-zstd/stable' 'gparted=0.16.1-1'
 sudo apt install --no-install-recommends --assume-yes 'curl'
+
+# Simulate removing packages.
+apt --simulate remove 'konsole'
 
 # Remove packages.
 sudo apt remove 'dhclient' 'sudo'
@@ -79,10 +91,18 @@ sudo dpkg-reconfigure 'mariadb-server'
 sudo dpkg-reconfigure -p 'low' 'unattended-upgrades'
 
 # Stop installing recommended and suggested packages.
-cat > /etc/apt/apt.conf.d/99norecommend << EOF
+cat > /etc/apt/apt.conf.d/99no-extras << EOF
 APT::Install-Recommends "0";
 APT::Install-Suggests "0";
 EOF
+
+# Move APT lists to the new sources format.
+sudo apt modernize-sources
+
+# Use HTTPS for transport.
+sudo apt install 'apt-transport-https'
+grep -FHl 'http://' '/etc/apt/sources.list.d/'* \
+| sudo xargs -I '%%' -p sh -c "sed -i'.bak' -e 's/http:/https:/g' '%%'"
 ```
 
 ## Automate security upgrades
@@ -113,7 +133,7 @@ APT::Default-Release "stable";
 ```
 
 ```txt
-# /etc/apt/apt.conf.d/99norecommend
+# /etc/apt/apt.conf.d/99no-extras
 APT::Install-Recommends "0";
 APT::Install-Suggests "0";
 ```
