@@ -8,7 +8,8 @@ These are expected to be available on every operating system.
 
 ## Further readings
 
-- [`shred`][shred]
+- [`date`]
+- [`shred`]
 
 ## Sources
 
@@ -24,8 +25,8 @@ All the references in the [further readings] section, plus the following:
 [further readings]: #further-readings
 
 <!-- Knowledge base -->
-[date]: date.placeholder
-[shred]: shred.md
+[`date`]: date.md
+[`shred`]: shred.md
 
 <!-- Upstream -->
 [gnu coreutils]: https://www.gnu.org/software/coreutils/

@@ -143,6 +143,7 @@ disable-scheduler: true
 - [Documentation]
 - [Kubernetes]
 - [When to use K3s and RKE2]
+- Alternatives: [K0S]
 
 ### Sources
 
@@ -157,7 +158,8 @@ disable-scheduler: true
   -->
 
 <!-- Knowledge base -->
-[kubernetes]: README.md
+[K0S]: k0s.md
+[Kubernetes]: README.md
 
 <!-- Upstream -->
 [documentation]: https://docs.k3s.io/
