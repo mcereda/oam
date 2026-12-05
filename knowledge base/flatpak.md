@@ -6,7 +6,7 @@
   <summary>Setup</summary>
 
 ```sh
-apt install 'flatpak'
+sudo apt install 'flatpak'
 ```
 
 </details>

@@ -11,6 +11,7 @@
 
 ```sh
 brew install --cask 'zen-browser'
+flatpak install 'flathub' 'app.zen_browser.zen'
 ```
 
 </details>
