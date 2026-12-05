@@ -46,6 +46,7 @@ Hosted by the [Cloud Native Computing Foundation][cncf].
     1. [Best practices in cloud environments](#best-practices-in-cloud-environments)
 1. [Edge computing](#edge-computing)
 1. [Troubleshooting](#troubleshooting)
+    1. [Connections keep reset or timeout](#connections-keep-reset-or-timeout)
     1. [Golang applications have trouble performing as expected](#golang-applications-have-trouble-performing-as-expected)
     1. [Recreate Pods upon ConfigMap's or Secret's content change](#recreate-pods-upon-configmaps-or-secrets-content-change)
     1. [Run a command in a Pod right after its initialization](#run-a-command-in-a-pod-right-after-its-initialization)
@@ -282,7 +283,7 @@ Also see [configuration best practices] and the [production best practices check
   See [network policies].
 - Continuously audit events and logs regularly, also for control plane components.
 - Keep an eye on connection tables.<br/>
-  Specially valid when using [connection tracking].
+  Specially valid for Linux nodes running application that could have lots of connections.
 - Protect the cluster's ingress points.<br/>
   Firewalls, web application firewalls, application gateways.
 
@@ -1145,6 +1146,26 @@ If planning to run Kubernetes on a Raspberry Pi, see [k3s] and the
 
 ## Troubleshooting
 
+### Connections keep reset or timeout
+
+Symptom: one or more applications see frequent connection resets, drops, and timeouts, especially on small nodes.
+
+Root cause: GNU/Linux nodes set their default `conntrack_max` value **proportionally** to the RAM they have available.\
+High load applications could be having too many open connections, which would exceed their node's conntrack table's
+maximum value.
+
+Immediate fixes:
+
+- Schedule the application on nodes with more RAM.
+- Limit how many pods are running per single node.
+
+Long-term fixes:
+
+- Increase the node's connection tracking table's maximum size.
+- Size the nodes running the impacted applications accordingly.
+
+Refer to [tracking connections], and [Kubernetes Networking Problems Due to the Conntrack] specifically.
+
 ### Golang applications have trouble performing as expected
 
 Also see [Container CPU Requests & Limits Explained with GOMAXPROCS Tuning].
@@ -1352,7 +1373,8 @@ Others:
 - [Using RBAC Authorization]
 - [Expose Pod information to Containers through files]
 - [Avoiding Kubernetes Pod Topology Spread Constraint Pitfalls]
-- [Kubernetes Complete Hands‑On Guides]
+- [Kubernetes Complete Hands-On Guides]
+- [kube-proxy Subtleties: Debugging an Intermittent Connection Reset]
 
 <!--
   Reference
@@ -1370,7 +1392,6 @@ Others:
 [azure kubernetes service]: ../cloud%20computing/azure/aks.md
 [cert-manager]: cert-manager.md
 [cluster autoscaler]: cluster%20autoscaler.md
-[connection tracking]: ../connection%20tracking.placeholder
 [create an admission webhook]: ../../examples/kubernetes/create%20an%20admission%20webhook/README.md
 [etcd]: ../etcd.md
 [external-dns]: external-dns.md
@@ -1393,6 +1414,7 @@ Others:
 [pulumi]: ../pulumi.md
 [rke2]: rke2.md
 [terraform]: ../terraform.md
+[tracking connections]: ../tracking%20connections.md
 [velero]: velero.md
 
 <!-- Upstream -->
@@ -1414,6 +1436,7 @@ Others:
 [expose pod information to containers through files]: https://kubernetes.io/docs/tasks/inject-data-application/downward-api-volume-expose-pod-information/
 [Horizontal Pod Autoscaling]: https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/
 [HorizontalPodAutoscaler Walkthrough]: https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/
+[kube-proxy Subtleties: Debugging an Intermittent Connection Reset]: https://kubernetes.io/blog/2019/03/29/kube-proxy-subtleties-debugging-an-intermittent-connection-reset/
 [labels and selectors]: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/
 [namespaces]: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/
 [no new privileges design proposal]: https://github.com/kubernetes/design-proposals-archive/blob/main/auth/no-new-privs.md
@@ -1446,7 +1469,8 @@ Others:
 [kube-ps1]: https://github.com/jonmosco/kube-ps1
 [kubectx+kubens]: https://github.com/ahmetb/kubectx
 [kubernetes cluster autoscaler]: https://www.kubecost.com/kubernetes-autoscaling/kubernetes-cluster-autoscaler/
-[Kubernetes Complete Hands‑On Guides]: https://github.com/anveshmuppeda/kubernetes
+[Kubernetes Complete Hands-On Guides]: https://github.com/anveshmuppeda/kubernetes
+[Kubernetes Networking Problems Due to the Conntrack]: https://deploy.live/blog/kubernetes-networking-problems-due-to-the-conntrack/
 [kubernetes securitycontext capabilities explained]: https://www.golinuxcloud.com/kubernetes-securitycontext-capabilities/
 [kubernetes troubleshooting - the complete guide]: https://komodor.com/learn/kubernetes-troubleshooting-the-complete-guide/
 [kubeswitch]: https://github.com/danielfoehrKn/kubeswitch
