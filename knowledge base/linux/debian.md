@@ -110,23 +110,44 @@ Refer to [ZFS] and the [Debian Wiki][debian wiki / zfs].
    ```sh
    CODENAME="$(lsb_release -cs)"  # or 'stable'
    ARCH="$(uname --kernel-release | sed -E 's|.*-(.*)$|\1|')"  # or 'amd64', 'arm64', …
+   KERNEL_VERSION="$(uname --kernel-version | grep -oP '\d+\.\d+\.\d+-\d+')"
    ```
 
 1. Install the kernel module and tools:
 
    ```sh
    # Use mainline's kernel and tools
-   cat <<EOF | tee -a '/etc/apt/sources.list.d/zfs.list'
-   deb http://deb.debian.org/debian ${CODENAME} main contrib non-free
-   EOF
-   cat <<EOF | tee -a '/etc/apt/preferences.d/99zfs'
+   cat <<EOF | sudo tee -a '/etc/apt/preferences.d/99zfs'
    Package: linux-image-* linux-headers-* libnvpair*linux libuutil*linux libzpool*linux libzfs*linux zfsutils-linux zfs-dkms
    Pin: release a=${CODENAME}
    Pin-Priority: 995
    EOF
-   apt update
-   apt install -t "${CODENAME}" "linux-image-${ARCH}" "linux-headers-${ARCH}" 'zfsutils-linux' 'zfs-dkms'
-   shutdown -r now
+   sudo apt update
+   sudo apt install -t "${CODENAME}" \
+     "linux-image-${ARCH}=${KERNEL_VERSION}" "linux-headers-${ARCH}=${KERNEL_VERSION}" \
+     'zfsutils-linux' 'zfs-dkms'
+   sudo shutdown -r now
+   ```
+
+   ```sh
+   # Use backports' kernel and tools
+   cat <<EOF | sudo tee -a "/etc/apt/sources.list.d/debian-${CODENAME}.sources"
+   Types: deb
+   URIs: http://deb.debian.org/debian/
+   Suites: ${CODENAME}-backports
+   Components: main contrib non-free
+   Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+   EOF
+   cat <<EOF | sudo tee -a '/etc/apt/preferences.d/99zfs'
+   Package: linux-image-* linux-headers-* libnvpair*linux libuutil*linux libzpool*linux libzfs*linux zfsutils-linux zfs-dkms
+   Pin: release a=${CODENAME}-backports
+   Pin-Priority: 995
+   EOF
+   sudo apt update
+   sudo apt install -t "${CODENAME}" \
+     "linux-image-${ARCH}=${KERNEL_VERSION}" "linux-headers-${ARCH}=${KERNEL_VERSION}" \
+     'zfsutils-linux' 'zfs-dkms'
+   sudo shutdown -r now
    ```
 
 </details>
