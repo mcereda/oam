@@ -58,9 +58,9 @@ sudo apt install 'checkinstall'
   <summary>KDE</summary>
 
 ```sh
-apt install 'kde-plasma-desktop'
-apt install --assume-yes 'plasma-desktop' 'dolphin' 'konsole'
-apt install … 'plasma-desktop' 'plasma-nm' 'dolphin-plugins' 'konsole' 'sddm-theme-debian-breeze' 'kate' 'okular'
+sudo apt install 'kde-plasma-desktop'
+sudo apt install --assume-yes 'plasma-desktop' 'dolphin' 'konsole'
+sudo apt install … 'plasma-desktop' 'plasma-nm' 'dolphin-plugins' 'konsole' 'sddm-theme-debian-breeze' 'kate' 'okular'
 ```
 
 </details>
@@ -74,22 +74,28 @@ Refer to the [Debian Wiki][debian wiki / virtualbox] for the recommended path us
 1. \[if on `stable`] Enable [Fast Track]:
 
    ```sh
-   apt install 'fasttrack-archive-keyring'
+   sudo apt install 'fasttrack-archive-keyring'
    # Use the release's codename. 'stable' etc will *not* work here.
-   cat <<EOF | tee '/etc/apt/sources.list.d/fasttrack.sources'
+   cat <<EOF | sudo tee '/etc/apt/sources.list.d/fasttrack.sources'
    Types: deb
    URIs: https://fasttrack.debian.net/debian-fasttrack
    Suites: trixie-fasttrack trixie-backports-staging
    Components: main contrib
    Signed-By: /usr/share/keyrings/fasttrack-archive-keyring.gpg
    EOF
-   apt update
    ```
 
 1. Install VirtualBox:
 
    ```sh
-   apt install 'virtualbox' 'virtualbox-ext-pack' 'virtualbox-guest-additions-iso'
+   sudo apt update
+   sudo apt install 'virtualbox' 'virtualbox-ext-pack' 'virtualbox-guest-additions-iso'
+   ```
+
+1. Add all users that need to use it to the `vboxusers` group:
+
+   ```sh
+   sudo usermod -a -G 'vboxusers' 'john'
    ```
 
 </details>
