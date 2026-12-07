@@ -64,7 +64,7 @@
 | ESSID   | Extended Service Set IDentifier                        | The wireless network name shared in an ESS                                                          |
 | ETL     | Extract, Transform and Load                            | The process of transforming data from multiple sources before combining it into a [data warehouse]  |
 | FDW     | Foreign Data Wrapper                                   | Standardized way of handling access to remote objects from SQL databases                            |
-| FHS     | [Filesystem Hierarchy Standard]                        |                                                                                                     |
+| FHS     | [Filesystem Hierarchy Standard]                        | Requirements and guidelines for file and directory placement in UNIX-like OSes                      |
 | FIFO    | First In First Out                                     |                                                                                                     |
 | FILO    | First In Last Out                                      |                                                                                                     |
 | FIPS    | Federal Information Protection Standard                | Security standard created by NIST to protect US government data                                     |
@@ -144,6 +144,8 @@
 | SLI     | Service-Level Indicator                                |                                                                                                     |
 | SLM     | [Small Language Model]                                 |                                                                                                     |
 | SLO     | Service-Level Objective                                |                                                                                                     |
+| SoC     | System on Chip                                         |                                                                                                     |
+| SoM     | System on Module                                       |                                                                                                     |
 | SOPS    | Secrets OPerationS                                     |                                                                                                     |
 | SPIFFE  | Secure Production Identity Framework for Everyone      |                                                                                                     |
 | SQL     | Structured Query Language                              |                                                                                                     |
@@ -157,10 +159,10 @@
 | TFE     | [TerraForm Enterprise]                                 |                                                                                                     |
 | TIL     | Today I Learned                                        |                                                                                                     |
 | TL;DR   | Too Long; Didn't Read                                  |                                                                                                     |
-| TL;DW   | Too Long; Didn't Watch                                 | TL;DR, but for videos                                                                               |
+| TL;DW   | Too Long; Didn't Watch                                 | TL;DR for videos                                                                                    |
 | TLD     | Top Level Domain                                       |                                                                                                     |
 | TURN    | Traversal Using Relays around NAT                      |                                                                                                     |
-| TYL     | Today You Learned                                      | Like TIL, but for when somebody else messes up                                                      |
+| TYL     | Today You Learned                                      | TIL for when somebody else messes up                                                                |
 | UART    | Universal Asynchronous Receiver and Transmitter        |                                                                                                     |
 | UDP     | User Datagram Protocol                                 |                                                                                                     |
 | UFW     | Uncomplicated FireWall                                 |                                                                                                     |
