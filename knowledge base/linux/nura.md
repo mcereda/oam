@@ -81,7 +81,7 @@ Some devices require `fastboot` for flashing.
 - [Codebase]
 - [Blog]
 - [Alpine Linux]
-- Alternatives: [Mobian], [Sailfish OS]
+- Alternatives: [Mobian], [Sailfish OS], [Ubuntu Touch]
 
 ### Sources
 
@@ -98,6 +98,7 @@ Some devices require `fastboot` for flashing.
 [Android]: ../android.md
 [Mobian]: mobian.md
 [Sailfish OS]: ../sailfish%20os.md
+[Ubuntu Touch]: ubuntu%20touch.md
 
 <!-- Files -->
 <!-- Upstream -->

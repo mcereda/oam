@@ -18,6 +18,7 @@
 1. [Distributions](#distributions)
    1. [Android Open Source Project (AOSP)](#android-open-source-project-aosp)
    1. [GrapheneOS](#grapheneos)
+   1. [LineageOS](#lineageos)
 1. [Troubleshooting](#troubleshooting)
     1. [An app cannot _register_ for notifications, even though it does have notification permissions](#an-app-cannot-register-for-notifications-even-though-it-does-have-notification-permissions)
 1. [Further readings](#further-readings)
@@ -151,6 +152,12 @@ brew install 'android-platform-tools' && brew install --cask 'openmtp'
 adb devices
 adb devices -l
 
+# Issue shell commands.
+adb shell 'command'
+
+# List user profiles.
+adb shell pm list users
+
 # Download files from an attached device.
 adb pull '/path/to/device/file.img'
 adb -s 'device_serial' pull '/path/to/device/file.img' '/path/to/local/file.img'
@@ -158,25 +165,36 @@ adb -s 'device_serial' pull '/path/to/device/file.img' '/path/to/local/file.img'
 # Upload files to an attached device.
 adb push 'path/to/local/file.img' 'path/to/device/dir'
 
-# Install an application.
+# Install applications.
 adb install 'path/to/file.apk'
 adb -s 'device_serial' install 'path/to/file.apk'
+adb install -r -d './backups/base.apk'  # restore from a backup
 
-# Issue shell commands.
-adb shell 'command'
-
-# List installed packages.
+# List installed applications.
 adb shell pm list packages
 adb shell pm list packages | grep 'google'
+adb shell pm list packages -3   # 3rd party apps only
 
-# Backup packages.
+# Backup applications.
 adb shell pm path 'com.example.package'
 adb pull '/data/app/…/base.apk' './backups/'
 
-# Install packages.
-adb install -r -d './backups/base.apk'  # restore from a backup
+# Grant permissions to applications.
+adb shell pm grant --user '10' 'digital.ventral.ips' 'android.permission.INTERACT_ACROSS_USERS'
 
-# Remove packages.
+# Gently stop applications.
+# Only works with background ones that would be killed in time anyway.
+adb shell am kill 'com.example.app'
+
+# Forcefully stop applications.
+adb shell am force-stop 'digital.ventral.ips'
+adb shell am force-stop --user '10' 'digital.ventral.ips'
+
+# Stop applications and wipe their data.
+# Equals to Settings → Apps → Storage → "Clear storage".
+adb shell pm clear 'com.example.app'
+
+# Remove applications.
 # Only for specific users. A factory reset restores them.
 adb shell pm uninstall -k --user '0' 'com.example.package'
 
@@ -222,32 +240,33 @@ fastboot reboot
 
 | Application            | Summary                                                             |            Google Services             |        Ads         |
 | ---------------------- | ------------------------------------------------------------------- | :------------------------------------: | :----------------: |
-| [Adventure Lab]        | Gamified tour guides                                                |              **REQUIRED**              |         no         |
-| [Aegis]                | Authenticator                                                       |                not used                |         no         |
+| [Adventure Lab]        | Gamified tour guides                                                |              **REQUIRED**              |        none        |
+| [Aegis]                | Authenticator                                                       |                not used                |        none        |
 | [Aftership]            | Package tracker                                                     |                 FIXME                  |       FIXME        |
 | [Ampere]               | Monitor the battery's charging and discharging current              |                 FIXME                  |       FIXME        |
 | [Aurora Reach]         | Notify when the aurora borealis might be visible                    |          _push notifications_          |      **YES**       |
-| [Aurora Store]         | Download apps from Google's Play Store **without** a Google account |                not used                |         no         |
-| [Binary Eye]           | QR code reader                                                      |                not used                |         no         |
-| [CairnGPS]             | GNSS tool and a trip log                                            |                not used                |         no         |
-| [Decisions]            | Weighted decision making helper                                     |                not used                |         no         |
-| [F-Droid]              | App store offering free and open source mobile apps                 |                not used                |         no         |
-| [FUTO keyboard]        | Offline, privacy-oriented keyboard                                  |                not used                |         no         |
-| [Geocaching]           | Community treasure hunts                                            |              **REQUIRED**              |         no         |
+| [Aurora Store]         | Download apps from Google's Play Store **without** a Google account |                not used                |        none        |
+| [Binary Eye]           | QR code reader                                                      |                not used                |        none        |
+| [CairnGPS]             | GNSS tool and a trip log                                            |                not used                |        none        |
+| [Decisions]            | Weighted decision making helper                                     |                not used                |        none        |
+| [F-Droid]              | App store offering free and open source mobile apps                 |                not used                |        none        |
+| [FUTO keyboard]        | Offline, privacy-oriented keyboard                                  |                not used                |        none        |
+| [Geocaching]           | Community treasure hunts                                            |              **REQUIRED**              |        none        |
 | [Immich]               | Self-hosted photo and video management                              |                 FIXME                  |       FIXME        |
-| [K-9 Mail]             | Email client                                                        |                 FIXME                  |         no         |
+| [InterProfileSharing]  | Share files and clipboard between user profiles                     |                not used                |        none        |
+| [K-9 Mail]             | Email client                                                        |                 FIXME                  |        none        |
 | [Logseq]               | Diary, knowledge management                                         |                 FIXME                  |       FIXME        |
 | [Molly]                | Improved [Signal] fork                                              |                 FIXME                  |       FIXME        |
-| [ntfy]                 | Push notification distributor for [ntfy.sh] and [UnifiedPush]       |                not used                |         no         |
-| [OpenKeychain]         | OpenPGP key manager                                                 |                not used                |         no         |
-| [Organic Maps]         | Offline maps and GPS                                                |                not used                |         no         |
-| [Phyphox]              | Use the device to take data for physics experiments                 |                not used                |         no         |
+| [ntfy]                 | Push notification distributor for [ntfy.sh] and [UnifiedPush]       |                not used                |        none        |
+| [OpenKeychain]         | OpenPGP key manager                                                 |                not used                |        none        |
+| [Organic Maps]         | Offline maps and GPS                                                |                not used                |        none        |
+| [Phyphox]              | Use the device to take data for physics experiments                 |                not used                |        none        |
 | [PingTools]            | Network utilities                                                   |                 FIXME                  |       FIXME        |
-| [Rethink]              | DNS and firewall                                                    |                not used                |         no         |
-| [Seedvault]            | System-level backup                                                 |                not used                |         no         |
+| [Rethink]              | DNS and firewall                                                    |                not used                |        none        |
+| [Seedvault]            | System-level backup                                                 |                not used                |        none        |
 | [SMS Backup & Restore] | Backup and restore SMSes                                            | if setting up Drive as backup location | **YES**, removable |
-| [Sunup]                | Push notification distributor app for apps supporting [UnifiedPush] |                not used                |         no         |
-| [Thunderbird]          | Email client (based on top off [K-9 Mail])                          |                 FIXME                  |         no         |
+| [Sunup]                | Push notification distributor app for apps supporting [UnifiedPush] |                not used                |        none        |
+| [Thunderbird]          | Email client (based on top off [K-9 Mail])                          |                 FIXME                  |        none        |
 
 ## On-device notifications vs push notifications
 
@@ -574,6 +593,10 @@ distributions.
 GrapheneOS uses standard Android hardware attestation or its own remote attestation system at
 <https://grapheneos.org/attestation.json>.
 
+### LineageOS
+
+Refer to its [website][LineageOS / Website] and [wiki][LineageOS / Wiki].
+
 ## Troubleshooting
 
 ### An app cannot _register_ for notifications, even though it does have notification permissions
@@ -599,6 +622,7 @@ Refer to [On-device notifications vs push notifications] for information.
 - [Hide sensitive apps with private space]
 - [ADB man page]
 - [Archive unused apps on Android]
+- [Stop Android Apps from the Command Line]
 
 <!--
   Reference
@@ -665,8 +689,11 @@ Refer to [On-device notifications vs push notifications] for information.
 [How to Use ADB and Fastboot on Android]: https://www.makeuseof.com/tag/use-adb-fastboot-android/
 [Immich]: https://immich.app
 [Insular]: https://f-droid.org/en/packages/com.oasisfeng.island.fdroid/
+[InterProfileSharing]: https://github.com/VentralDigital/InterProfileSharing
 [IO]: https://play.google.com/store/apps/details?id=it.pagopa.io.app
 [K-9 Mail]: https://play.google.com/store/apps/details/K-9+Mail?id=com.fsck.k9
+[LineageOS / Website]: https://lineageos.org/
+[LineageOS / Wiki]: https://wiki.lineageos.org/
 [Logseq]: https://logseq.com
 [MacDroid]: https://www.macdroid.app/
 [Mollie]: https://play.google.com/store/apps/details?id=com.mollie.android
@@ -690,6 +717,7 @@ Refer to [On-device notifications vs push notifications] for information.
 [Shelter]: https://f-droid.org/en/packages/net.typeblog.shelter/
 [Signal]: https://signal.org/
 [SMS Backup & Restore]: https://play.google.com/store/apps/details?id=com.riteshsahu.SMSBackupRestore
+[Stop Android Apps from the Command Line]: https://skills-guides.com/en/blog/adb-shell-am-force-stop-android-apps
 [Sunup]: https://codeberg.org/Sunup/android
 [SwissID]: https://play.google.com/store/apps/details?id=com.swisssign.swissid.mobile
 [System Purifier]: https://github.com/orailnoor/sys-purifier
