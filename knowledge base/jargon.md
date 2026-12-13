@@ -138,6 +138,7 @@
 | RPM     | RPM Package Manager                                    | Package management system used by Linux distributions like Red Hat, (open)SuSE and Fedora           |
 | SaaSS   | [Service as a Software Substitute]                     | Using a service as a substitute for running a copy of a program.                                    |
 | SAFE    | Scaled Agile FramEwork                                 |                                                                                                     |
+| SBC     | Single Board Computer                                  |                                                                                                     |
 | SBOM    | Software Bill Of Materials                             | See [SBOM at a Glance]                                                                              |
 | SIEM    | [Security Information and Event Management]            |                                                                                                     |
 | SLA     | Service-Level Agreement                                |                                                                                                     |

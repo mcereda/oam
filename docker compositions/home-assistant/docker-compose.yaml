@@ -1,14 +1,20 @@
 # sources:
-# - https://www.home-assistant.io/installation/raspberrypi
+# - https://www.home-assistant.io/installation/alternative/#docker-compose
 
-version: '3'
+volumes:
+  config:
+
 services:
   home-assistant:
     container_name: home-assistant
     image: "ghcr.io/home-assistant/home-assistant:stable"
     volumes:
-      - ./config:/config
+      - config:/config
       - /etc/localtime:/etc/localtime:ro
+      - /run/dbus:/run/dbus:ro
     restart: unless-stopped
+    stop_grace_period: 60s
     privileged: true
     network_mode: host
+    environment:
+      TZ: Europe/Amsterdam
