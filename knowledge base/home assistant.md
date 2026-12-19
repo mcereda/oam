@@ -2,7 +2,7 @@
 
 > TODO
 
-Intro
+Local-first open source home automation platform.
 
 <!-- Remove this line to uncomment if used
 ## Table of contents <!-- omit in toc -->
@@ -55,6 +55,13 @@ VBoxManage storageattach 'Home Assistant' --storagectl 'SATA' --port 0 --device 
 
 </details>
 
+Official integrations and applications are available in _Settings_ > _Apps_.\
+Community content (integrations, apps, dashboards, themes, templates, etc.) are made available in _Settings_ >
+_Marketplace_. This was once the [Home Assistant Community Store].
+
+One can configure a custom repository. Those need a [specific structure][create and share a repository] and can contain
+copies of external resources and/or refer to them.
+
 <details>
   <summary>Usage</summary>
 
@@ -91,6 +98,7 @@ ha host shutdown
 ### Sources
 
 - [Documentation]
+- [Create and share a repository]
 
 <!--
   Reference
@@ -106,7 +114,9 @@ ha host shutdown
 [About installation types]: https://www.home-assistant.io/installation/#about-installation-types
 [Blog]: https://www.home-assistant.io/blog/
 [Codebase]: https://github.com/home-assistant
+[Create and share a repository]: https://contributors.home-assistant.io/apps/guides/repository/
 [Documentation]: https://www.home-assistant.io/docs/
 [Website]: https://www.home-assistant.io/
 
 <!-- Others -->
+[Home Assistant Community Store]: https://hacs.xyz/
