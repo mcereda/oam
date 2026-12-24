@@ -100,6 +100,14 @@ brew link 'kubernetes-cli'
 # Show outdated casks.
 brew outdated --cask --greedy
 
+# List installed formulas and casks.
+brew list
+
+# List installed formulas and casks by time reversed.
+# To see that was installed last to first.
+brew list -lt
+brew list -i --installed-on-request
+
 # Add taps.
 # Only one at a time.
 brew tap 'homebrew/services'
