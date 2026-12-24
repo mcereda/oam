@@ -821,6 +821,7 @@ See also [yugabyte/yugabyte-db].
 - [Hashing a String to a Numeric Value in PostgreSQL]
 - [I replaced my entire tech stack with Postgres...]
 - [What does GRANT USAGE ON SCHEMA do exactly?]
+- [One Big Database or Three Small Ones? by Arjay McCandless]
 
 <!--
   Reference
@@ -875,6 +876,7 @@ See also [yugabyte/yugabyte-db].
 [how to search a specific value in all tables (postgresql)?]: https://stackoverflow.com/questions/5350088/how-to-search-a-specific-value-in-all-tables-postgresql/23036421#23036421
 [how to write update function (stored procedure) in postgresql?]: https://stackoverflow.com/questions/21087710/how-to-write-update-function-stored-procedure-in-postgresql
 [i replaced my entire tech stack with postgres...]: https://www.youtube.com/watch?v=3JW732GrMdg
+[One Big Database or Three Small Ones? by Arjay McCandless]: https://www.youtube.com/watch?v=uMGR09IUpms
 [pgxn-manager]: https://github.com/pgxn/pgxn-manager
 [postgresql - disabling constraints]: https://stackoverflow.com/questions/2679854/postgresql-disabling-constraints#2681413
 [postgresql_anonymizer]: https://postgresql-anonymizer.readthedocs.io/en/stable/
