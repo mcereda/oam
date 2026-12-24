@@ -71,6 +71,9 @@ VBoxManage modifymedium disk 'path/to/disk.vdi' --compact
 # Delete registered disks with their file.
 VBoxManage closemedium disk 'some-uuid' --delete
 VBoxManage closemedium disk 'path/to/disk.vdi' --delete
+
+# Delete registered VMs with all their files.
+VBoxManage unregistervm 'freebsd' --delete
 ```
 
 </details>

@@ -35,7 +35,7 @@ su
 su -
 
 # Add new members to groups.
-pw groupmod 'group_name' -m 'username'
+pw groupmod 'video' -m 'john'
 pw groupmod 'group_name' -m 'username_1','username_N'
 
 # Replace all members in groups.
@@ -45,22 +45,6 @@ pw groupmod 'group_name' -M 'username_1','username_N'
 # Change users' default shell.
 chpass -s 'path/to/shell' 'username'
 chpass -s "$(grep 'bin/zsh' '/etc/shells')" 'username'
-
-# Start services at boot.
-sysrc ntpd_enable="YES"
-sysrc vboxguest_enable="YES"
-
-# Get the current system's version.
-freebsd-version
-
-# Upgrade the system.
-# Maintains the current version.
-freebsd-update fetch && \
-freebsd-update install
-
-# Upgrade the system to a newer version.
-freebsd-update upgrade -r '13.2-RELEASE' && \
-freebsd-update install
 
 # Initialize the package managers.
 pkg bootstrap
@@ -94,6 +78,20 @@ pkg which '/usr/bin/zstd'
 pkg audit -F
 pkg audit -Fr 'sqlite'
 
+# Start services at boot.
+sysrc ntpd_enable="YES"
+sysrc vboxguest_enable="YES"
+
+# Get the current system's version.
+freebsd-version
+
+# Upgrade the system.
+# Maintains the current version.
+freebsd-update fetch && freebsd-update install
+
+# Upgrade the system to a newer version.
+freebsd-update upgrade -r '13.2-RELEASE' && freebsd-update install
+
 # *Gently* reboot the system.
 shutdown -r now
 shutdown -r +30 "System will reboot"
@@ -111,22 +109,31 @@ poweroff
 
 ## The `rc.conf` files
 
-The `rc.conf` files contain information about the local host name, configuration details for any network interfaces and which services should be started up at system boot.<br/>
-Options are set with `name=value` assignments using the `sh(1)` syntax, and the files are included by the various generic startup scripts in `/etc` which than make decision about their internal actions according to their contents.
+The `rc.conf` files contain information about the local host name, configuration details for any network interfaces and
+which services should be started up at system boot.\
+Options are set with `name=value` assignments using the `sh(1)` syntax, and the files are included by the various
+generic startup scripts in `/etc` which than make decision about their internal actions according to their contents.
 
 The `sysrc(8)` command provides a scripting interface to programmatically modify system configuration files.
 
-The `/etc/defaults/rc.conf` file specifies the **default** settings for all the available options. At its very end, it sources, in order:
+The `/etc/defaults/rc.conf` file specifies the **default** settings for all the available options.\
+At its very end, it sources, in order:
 
 - the `/etc/rc.conf` file, to allow system administrators to override such default values for the local system, and
 - the `/etc/defaults/vendor.conf` file, to allow vendors to override system defaults.
 
-In the very same way, the `/etc/rc.conf.local` file is used to override settings in `/etc/rc.conf` for historical reasons.
+In the very same way, the `/etc/rc.conf.local` file is used to override settings in `/etc/rc.conf` for historical
+reasons.
 
-In addition to `/etc/rc.conf.local`, one can also place smaller configuration files for each `rc(8)` script in the `/etc/rc.conf.d` or `⟨dir⟩/rc.conf.d` directories specified in `local_startup`, all of which will then be included by the `load_rc_config` function.
+In addition to `/etc/rc.conf.local`, one can also place smaller configuration files for each `rc(8)` script in the
+`/etc/rc.conf.d` or `⟨dir⟩/rc.conf.d` directories specified in `local_startup`, all of which will then be included by
+the `load_rc_config` function.
 
-For jail configurations, one could use the `/etc/rc.conf.d/jail` file to store configuration options specific to jails only.<br/>
-If `local_startup` contains `/usr/local/etc/rc.d` and `/opt/conf`, `/usr/local/rc.conf.d/jail` and `/opt/conf/rc.conf.d/jail` will be loaded too. If `⟨dir⟩/rc.conf.d/⟨name⟩` is a directory, all the files in it will be loaded too.
+For jail configurations, one could use the `/etc/rc.conf.d/jail` file to store configuration options specific to jails
+only.\
+If `local_startup` contains `/usr/local/etc/rc.d` and `/opt/conf`, `/usr/local/rc.conf.d/jail` and
+`/opt/conf/rc.conf.d/jail` will be loaded too. If `⟨dir⟩/rc.conf.d/⟨name⟩` is a directory, all the files in it will be
+loaded too.
 
 See the contents of `man 5 rc.conf` for more information.
 
@@ -134,8 +141,9 @@ See the contents of `man 5 rc.conf` for more information.
 
 Requires:
 
-- [`pkg`][manage binary packages with pkg] if one wants to deal with binary packages;
-- the [Ports collection][manage ports from the ports collection] if one wants to compile and install source code in an automated way.
+- [`pkg`][manage binary packages with pkg] if one wants to deal with binary packages.
+- The [Ports collection][manage ports from the ports collection] if one wants to compile and install source code in an
+  automated way.
 
 See [Installing applications] for more information.
 
@@ -176,10 +184,10 @@ sysrc ntpd_sync_on_start="YES"
 
 ### KDE
 
-> Not working (= need to study how to make it work) with Wayland at the time of writing.
+> Not working (= skill issues) with Wayland at the time of writing.
 
 ```sh
-pw groupmod 'video' -m 'user'
+pw groupmod 'video' -m "$USER"
 pkg install 'xorg' 'sddm' 'plasma5-plasma' 'plasma5-sddm-kcm' 'konsole' 'dolphin-plugins'
 sysctl net.local.stream.recvspace=65536 net.local.stream.sendspace=65536
 sysrc dbus_enable="YES" sddm_enable="YES"
@@ -189,7 +197,7 @@ service 'sddm' start
 
 ## VirtualBox Guest Additions
 
-1. Install the additions.<br/>
+1. Install the additions.\
    Use the `-nox11` package for console-only guests.
 
    ```sh
@@ -217,18 +225,21 @@ service 'sddm' start
 
 ## Linux binary compatibility
 
-Already present on the host but disabled by default.
+Already present on the host, but disabled by default.
 
 ```sh
 sysrc linux_enable="YES"
 service linux start
 ```
 
-The Linux service loads kernel modules and mounts the file systems Linux applications expect under `/compat/linux`.<br/>
-Linux binaries start in the same way native FreeBSD binaries do; they behave almost exactly like native processes and can be traced and debugged as usual.
+The Linux service loads kernel modules and mounts the file systems Linux applications expect under `/compat/linux`.\
+Linux binaries start in the same way native FreeBSD binaries do; they behave almost exactly like native processes and
+can be traced and debugged as usual.
 
-A Linux userland must be installed to run Linux software that requires more than just an ABI to work (like depending on common libraries).
-Some Linux software is already included in the Ports tree, and installing it will automatically setup the required Linux userland.
+A Linux userland must be installed to run Linux software that requires more than just an ABI to work (like depending on
+common libraries).\
+Some Linux software is already included in the Ports tree, and installing it will automatically setup the required
+Linux userland.
 
 ```sh
 # CentOS userland.
@@ -246,6 +257,7 @@ pkg install 'linux_base-c7'
 - [Installing applications]
 - [Using the Ports collection]
 - [Linux binary compatibility]
+- [Wayland]
 
 ## Sources
 
@@ -256,7 +268,8 @@ All the references in the [further readings] section, plus the following:
 - [sbz's FreeBSD commands cheat-sheet]
 
 <!--
-  References
+  Reference
+  ═╬═Time══
   -->
 
 <!-- Upstream -->
