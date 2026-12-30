@@ -30,12 +30,22 @@ Intro
 | Cotton swabs                       | suggested     |
 | Hot air station or heat gun        | suggested     |
 
-Soldering irons heat up to more than 400°C and stay hot for some time when unused.\
-Avoid contact with skin and be aware of any fire hazard in the area like flammable items. A hardwood surface is fine, a
-silicone, heat resistant work mat is better.
+Tools and materials should **fit** the working surfaces. Thicker components and wider surfaces might require bigger
+solder formats or more powerful irons.
 
-Solder comes basically leaded or lead-free, in different sizes.\
-Thicker wires require thicker solder and higher temperatures.\
+Check out how heat conduction works with the tools and board before starting to work on it.\
+Heat flows differently depending on many factors. A finer metal tip conducts less than a coarser one but can guide
+solder better, a bigger area or thermal mass absorbs more heat than a smaller one, and even the contacts on opposite
+sides of the same component can behave differently.
+
+> [!caution]
+> Soldering tools (irons, hot plates and heat guns especially) can heat up to more than 400°C, and will stay hot for
+> some time after use.\
+> Avoid contact with skin and be aware of any fire hazard in the area like flammable items. A hardwood surface is fine,
+> a silicone heat resistant work mat is better.
+
+Solder comes in different sizes and in basically two flavours (either _leaded_ or _lead-free_).\
+Thicker solder requires higher temperatures or longer exposure.\
 **Lead-free** solder is a little bit more difficult to work with than lead solder because it melts at a **range** of
 higher temperatures and is less forgiving. Check the solder's specific melting point on its packaging.\
 **Leaded** solder has a fix melting point and is more forgiving, but its fumes are toxic.
