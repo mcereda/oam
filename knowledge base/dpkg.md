@@ -1,10 +1,11 @@
 # Dpkg
 
-## Table of contents <!-- omit in toc -->
+Debian Linux's low-level package manager.\
+Installs, removes, and manages individual `deb` files, but does not automatically manage their dependencies.
 
 1. [TL;DR](#tldr)
 1. [Further readings](#further-readings)
-1. [Sources](#sources)
+   1. [Sources](#sources)
 
 ## TL;DR
 
@@ -12,10 +13,16 @@
 # Reconfigure packages.
 dpkg-reconfigure --priority 'low' 'unattended-upgrades'
 
+# List packages.
+dpkg --list
+dpkg -l 'pattern'
+
 # Find which package provides a file already present on a system.
+dpkg --search 'pattern'
 dpkg -S '/path/to/file'
 
 # Find which files were installed by a package.
+dpkg --listfiles
 dpkg -L 'cfengine3'
 
 # Find which files would be installed by a local package.
@@ -41,24 +48,23 @@ apt-get purge \
 
 ## Further readings
 
+- [Debian Linux]
 - [`apt`][apt]
 
-## Sources
-
-All the references in the [further readings] section, plus the following:
+### Sources
 
 - [How to check if dpkg-architecture --list has all the architectures?]
 - [List of files installed from apt package]
 
 <!--
-  References
+  Reference
+  ═╬═Time══
   -->
 
 <!-- In-article sections -->
-[further readings]: #further-readings
-
 <!-- Knowledge base -->
 [apt]: apt.md
+[debian linux]: linux/debian.md
 
 <!-- Others -->
 [how to check if dpkg-architecture --list has all the architectures?]: https://askubuntu.com/questions/852115/how-to-check-if-dpkg-architecture-list-has-all-the-architectures#852120

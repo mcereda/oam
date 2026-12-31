@@ -1,6 +1,7 @@
 # The APT package manager
 
-## Table of contents <!-- omit in toc -->
+Debian Linux's package manager.\
+Leverages [dpkg] to install packages and automatically handles dependency resolution.
 
 1. [TL;DR](#tldr)
 1. [Automate security upgrades](#automate-security-upgrades)
@@ -10,7 +11,7 @@
    1. [Fix a "Problem with MergeList" or "status file could not be parsed" error](#fix-a-problem-with-mergelist-or-status-file-could-not-be-parsed-error)
    1. [A package is not upgraded to the release and/or version I pinned](#a-package-is-not-upgraded-to-the-release-andor-version-i-pinned)
 1. [Further readings](#further-readings)
-1. [Sources](#sources)
+   1. [Sources](#sources)
 
 ## TL;DR
 
@@ -33,22 +34,19 @@ apt search --names-only 'python'
 
 # Show details of packages.
 apt show 'vlc'
-
-# List a package's dependencies.
-apt depends 'ufw'
-
-# Show packages' information.
 apt-cache show 'plasma-desktop'
 
-# Show packages' version information.
-apt-cache policy 'plasma-nm'
-
-# Show packages' dependencies.
+# List packages' dependencies.
+apt depends 'ufw'
 apt-cache depends 'dolphin'
+
+# Show packages' version information.
+apt policy 'memtest86+/stable'
+apt-cache policy 'plasma-nm'
 
 # Install packages.
 sudo apt install 'nano' 'python3-zstd/stable' 'gparted=0.16.1-1'
-sudo apt install --no-install-recommends --assume-yes 'curl'
+sudo apt-get install --no-install-recommends --assume-yes 'curl'
 
 # Simulate removing packages.
 apt --simulate remove 'konsole'
@@ -56,6 +54,11 @@ apt --simulate remove 'konsole'
 # Remove packages.
 sudo apt remove 'dhclient' 'sudo'
 sudo apt remove --purge 'bluez'
+
+# List packages that are no longer installed but still have configuration files.
+apt list '~c'
+
+# Remove packages and their configuration files.
 sudo apt purge 'crda'
 
 # Remove orphaned packages.
@@ -238,6 +241,7 @@ sudo apt update
 
 ## Further readings
 
+- [Debian Linux]
 - [Apt configuration]
 - [Configuring Apt sources]
 - [Unattended Upgrades]
@@ -246,9 +250,7 @@ sudo apt update
 - [`apt-file`][apt-file] to look for files in packages
 - [`netselect-apt`][netselect-apt] to select the fastest APT mirror
 
-## Sources
-
-All the references in the [further readings] section, plus the following:
+### Sources
 
 - [cheat.sh]
 - [Fix a "Problem with MergeList" or "status file could not be parsed" error]
@@ -259,10 +261,9 @@ All the references in the [further readings] section, plus the following:
   -->
 
 <!-- In-article sections -->
-[further readings]: #further-readings
-
 <!-- Knowledge base -->
 [apt-file]: apt-file.md
+[debian linux]: linux/debian.md
 [dpkg]: dpkg.md
 [netselect-apt]: netselect-apt.md
 
